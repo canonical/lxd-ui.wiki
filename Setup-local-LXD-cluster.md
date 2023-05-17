@@ -46,7 +46,7 @@
 +--------+------------------+-----------------------+--------------+------------------------------+------------------------------+
 ```
 9. Update the ip for your local dev setup to use the cluster as a backend
-   1. Edit `haproxy-dev.cfg` in the main directory of your lxd-ui checkout
-   2. Change the line with "server lxd_https 172.17.0.1:8443" to use the ip from one of the nodes of your cluster, i.e. "server lxd_https 10.216.192.xxx:8443"
+   1. Create a file `.env.local` in the main directory of your lxd-ui checkout
+   2. Enter a single line with the content `LXD_UI_BACKEND_IP=10.216.192.148`, replace the ip with one of the cluster members. (Warning, the ip might change after rebooting the cluster nodes).
    3. (Re-) start dotrun
    4. You can see and manage the cluster now under https://localhost:8407/ui/cluster
