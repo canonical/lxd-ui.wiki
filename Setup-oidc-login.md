@@ -9,7 +9,7 @@
    * Go to advanced settings > Grant types and Enable Device code
    * Save changes
 3. Scroll all the way up copy the Domain and use it as oidc issuer
-   * lxc config set oidc.issuer=dev-abcdef.us.auth0.com
+   * lxc config set oidc.issuer=https://dev-abcdef.us.auth0.com/
 4. Copy the Client ID and use it as oidc client id
    * lxc config set oidc.client.id=6f6f6f6f6f6f
 5. Hit APIs and copy the API Audience, use it as oidc audience
