@@ -2,7 +2,7 @@
 2. In each of the VMs run
 
         snap refresh lxd --channel=latest/edge
-        snap install microcloud lxd microceph microovn
+        snap install microcloud microceph microovn
 
 3. When step 2. finished on all three VMs, initialize microcloud on the first VM. Accept defaults, select the other two nodes when asked.
 
