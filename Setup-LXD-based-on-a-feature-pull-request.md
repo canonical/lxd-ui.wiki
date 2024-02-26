@@ -1,4 +1,4 @@
-This guide details the steps for setting up lxd your lxd build based on a feature pull request that is not yet released via snapd.
+This guide details the steps for setting up a LXD build based on a pull request that is not yet released.
 
 1. Make sure you have lxd snap installed, if not, refer to [HACKING.md](https://github.com/canonical/lxd-ui/blob/main/HACKING.md) for instructions.
 2. Create and launch a container instance with `ubuntu:22.04`, name it `builder` or something suitable. The container will be used to compile lxd and lxc binaries and will ensure that dependencies are the same as those used in the published snaps.
