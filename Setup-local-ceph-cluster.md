@@ -8,7 +8,7 @@
     2. Set the volume size to 20GiB
     3. Set the content type to block
     4. Accept default for all other settings
-    5. Create the volume and repeat steps 1 to 3 to create two more custom storage volumes `remote2` and `remote3`
+    5. Create the volume and repeat steps i. to iii. to create two more custom storage volumes `remote2` and `remote3`
 4. Create a managed network for communication between the ceph cluster nodes
     1. Set the network type to `Bridge`
     2. Set the network name to `ceph-network`
