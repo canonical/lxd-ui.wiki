@@ -18,7 +18,7 @@
 
 Now you can hit https://localhost:8407 with an unauthenticated browser and use SSO login. Use the crendentials for auth0
 
-## Setup custom claim for permission group mapping (experimental)
+## Setup custom claim for permission group mapping
 An admin user may set up multiple users in auth0 and allocate roles to those users. When a specific user logs in using oidc, the allocated roles for that user can be mapped to lxd permission groups by using custom claims set in auth0. This section details steps for setting up roles for an user on auth0 as well as the custom claim so that lxd can map those roles to permission groups.
 1. Under User Management -> Users, create a new user, provide an email and password for that user.
 2. Under User Management -> Roles, create some roles with suitable names.
