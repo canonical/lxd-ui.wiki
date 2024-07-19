@@ -1,4 +1,4 @@
-1. Create 3 VMs with latest ubuntu
+1. Create 3 VMs with latest ubuntu server, use 4 CPU cores and 4G RAM for each.
 2. In each of the VMs run
 
         snap refresh lxd --channel=latest/edge
