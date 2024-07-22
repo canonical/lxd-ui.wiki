@@ -6,7 +6,7 @@ This is described in LXD-UI by the "A client certificate must be present and sel
 
 # Proxy Server
 
-An HTTP proxy in front of the LXD server will not forward the client certificate. You need to either use a TCP based proxy, or rely on OIDC as an authentication method.
+An HTTP proxy in front of LXD-UI will not forward the client certificate. You need to either use a TCP based proxy, or rely on OIDC as an authentication method.
 
 # Firefox not authenticated
 
