@@ -1,6 +1,6 @@
 # Reusing certificates
 
-You have previously created a client certificate and imported it to your browser. The certificate is selected for the current site. In that case, you can generate a token on the LXD command line and paste it into LXD-UI to gain access. You can now use the same client certificate for multiple LXD sites.
+You can use the same client certificate for multiple LXD sites. If you have previously created and imported a client certificate into your browser and selected it for the current LXD site, generate a token using the LXD command line and paste it into LXD-UI to gain access.
 
 This is described in LXD-UI by the "A client certificate must be present and selected in your browser" notification.
 
