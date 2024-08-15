@@ -5,7 +5,7 @@
     * Hit Create application
     * Choose Native type
 2. Hit Settings of your new application
-   * Enter allowed callback urls https://localhost:8407/oidc/callback
+   * Enter allowed callback urls https://localhost:8443/oidc/callback. Note `:8443` is the listening port for the lxd server, it may be different for your setup. You should check the config `core.https_address` to get the port number for your lxd server.
    * Enable Refresh Token Rotation
    * Go to advanced settings > Grant types and Enable Device code
    * Save changes
@@ -16,7 +16,7 @@
 5. Hit APIs and copy the API Audience, use it as oidc audience
    * `lxc config set oidc.audience=https://dev-abcdef.us.auth0.com/api/v2/`
 
-Now you can hit https://localhost:8407 with an unauthenticated browser and use SSO login. Use the crendentials for auth0
+Now you can hit https://localhost:8443 with an unauthenticated browser and use SSO login. Use the crendentials for auth0
 
 ## Setup custom claim for permission group mapping
 An admin user may set up multiple users in auth0 and allocate roles to those users. When a specific user logs in using oidc, the allocated roles for that user can be mapped to lxd permission groups by using custom claims set in auth0. This section details steps for setting up roles for an user on auth0 as well as the custom claim so that lxd can map those roles to permission groups.
