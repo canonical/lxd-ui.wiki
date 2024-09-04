@@ -52,4 +52,5 @@ An admin user may set up multiple users in auth0 and allocate roles to those use
 6. Enter a "Valid redirect URIs", this is your lxd ip or domain with a suffix /oidc/callback i.e. `https://10.192.38.215:8443/oidc/callback`. Hit "Save".
 7. Go to "Users" and "Create new user", enter a "Username", leave the rest blank.
 8. On the user detail page hit "Credentials" and "Set password". Save the new password. We are done in Keycloak
-7. Configure LXD with the two commands `lxc config set oidc.issuer=http://10.237.187.1:8080/realms/foo-realm` and `lxc config set oidc.client.id=foo-client`.
+9. Configure LXD with the two commands `lxc config set oidc.issuer=http://10.237.187.1:8080/realms/foo-realm` and `lxc config set oidc.client.id=foo-client`.
+10. Now you can login to the UI with the user created in step 7.
