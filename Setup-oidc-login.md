@@ -1,4 +1,4 @@
-## Setup OIDC login
+## Setup OIDC login with auth0.com
 1. Open a free account on https://auth0.com/
     * Can use google login to signup
 2. Go to Applications
@@ -38,3 +38,18 @@ An admin user may set up multiple users in auth0 and allocate roles to those use
 6. Now in LXD, set the server configuration `oidc.groups.claim` to be the custom claim you have set in step 4. Using the current example, the custom claim is `lxd-idp-groups`. You can do this with `lxc config set oidc.groups.claim=lxd-idp-groups`.
 7. (experimental) In the UI for lxd, you will need to navigate to Permissions -> IDP groups and create mapping for assigning roles on auth0 to permission groups created on LXD. For each idp group created in LXD, the name of the idp group must match a role you have created in auth0 and it should map to one or more permission groups in LXD.
 8. Lastly, you will need to login as an user with roles assigned in auth0. During the oidc flow, lxd will automatically try extract the custom claim from the user's `id_token` based on the `oidc.groups.claim` config value. The extracted custom claim would be an array of roles for your user from auth0, those roles will then be mapped to LXD permission groups using the mapping that you created in step 6.
+
+## Setup OIDC with local keycloak
+1. Download keycloak as per the [getting started guide](https://www.keycloak.org/getting-started/getting-started-zip).
+    1. Download [keycloak-25.0.4.zip](https://github.com/keycloak/keycloak/releases/download/25.0.4/keycloak-25.0.4.zip)
+    2. Extract the file and run `bin/kc.sh start-dev` from within the folder
+    3. Open http://localhost:8080/ and create an admin user with password.
+    4. Login with the admin user to the console
+2. Create a realm. Click "keycloak" dropdown in the top left corner of the admin console. Click "create realm". Enter a name (i.e. `foo-realm`) leave the rest blank.
+3. Go to "Realm Settings" on the newly created realm and enter the IP or domain that lxd will use to reach keycloak as  "Frontend URL:" `http://10.237.187.1:8080`. Click save.
+4. Go to "Clients", "Create clients". Enter a "Client ID" i.e. `foo-client` and click "Next"
+5. Enable the "OAuth 2.0 Device Authorization Grant". Click "Next".
+6. Enter a "Valid redirect URIs", this is your lxd ip or domain with a suffix /oidc/callback i.e. `https://10.192.38.215:8443/oidc/callback`. Hit "Save".
+7. Go to "Users" and "Create new user", enter a "Username", leave the rest blank.
+8. On the user detail page hit "Credentials" and "Set password". Save the new password. We are done in Keycloak
+7. Configure LXD with the two commands `lxc config set oidc.issuer=http://10.237.187.1:8080/realms/foo-realm` and `lxc config set oidc.client.id=foo-client`.
