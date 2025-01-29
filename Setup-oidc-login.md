@@ -54,3 +54,10 @@ An admin user may set up multiple users in auth0 and allocate roles to those use
 8. On the user detail page hit "Credentials" and "Set password". Save the new password. We are done in Keycloak
 9. Configure LXD with the two commands `lxc config set oidc.issuer=http://10.237.187.1:8080/realms/foo-realm` and `lxc config set oidc.client.id=foo-client`.
 10. Now you can login to the UI with the user created in step 7.
+
+## Setup OIDC with Ory Hydra
+1. Create an Ory Hydra account
+2. Go to the Ory Console. Create a client by going to `OAuth 2` -> `OAuth2 Clients`. Click `Create OAuth2 Client` then select the `Mobile / SPA` option. Enter a client name e.g. `lxd-ory-client`. In the `Scope` field, make sure to add `email` and `profile` scopes. Enter the callback redirect URIs for the client e.g. `https://localhost:8414/oidc/callback`. Leave everything else in the create client form as is.
+3. In LXD, set `oidc.issuer` and `oidc.audience` to the issuer URL value from the Oauth 2 Overview tab e.g. `lxc config set oidc.issuer=https://<ory-host>.com`.
+4. Set `oidc.client.id` as the id for the client created in step 2. You can find the id in the client details page.
+5. Now go to the LXD login page, click on "Login with SSO" and you will be redirected to the Ory login page. Create an user by signing up and follow the instructions.
