@@ -7,7 +7,7 @@
    3. Accept default for the remaining questions
 4. Create two join tokens on the first instance
    1. Run `lxc cluster add foo` and `lxc cluster add bar`.
-5. Open a new tab and go to the terminal tab or the 2nd instance
+5. Open a new tab and go to the terminal tab of the 2nd instance
    1. Run `lxd init`
    2. Answer first question with yes: "Would you like to use LXD clustering? (yes/no) [default=no]: yes"
    3. Accept default for the second question
