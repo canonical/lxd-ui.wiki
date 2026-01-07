@@ -13,10 +13,10 @@
    3. Accept default for the second question
    4. Answer with yes: "Are you joining an existing cluster? (yes/no) [default=no]: yes"
    5. Answer with yes "Do you have a join token? (yes/no) [default=no]: yes"
-   6. Paste the join token from steps 4.1. for `foo`
+   6. Paste the join token from step 4. for `foo`
    7. Accept with yes: "All existing data is lost when joining a cluster, continue? (yes/no) [default=no] yes"
    8. Accept default for the remaining questions
-6. Repeat the steps from 5. for the 3rd instance to add it to the cluster
+6. Repeat the steps from 5. for the third instance to add it to the cluster
    1. Use the token for `bar` instead of `foo` this time.
 7. Update the ip for your local dev setup to use the cluster as a backend
    1. Create a file `.env.local` in the main directory of your lxd-ui checkout
