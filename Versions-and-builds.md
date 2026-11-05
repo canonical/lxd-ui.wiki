@@ -1,5 +1,6 @@
-The UI is bundled into LXD on build according to the [snapcraft.yaml](https://github.com/canonical/lxd/blob/main/snap/snapcraft.yaml) file in the LXD repository. We have corresponding branches for older tracks and LTS versions according to the table below:
+The UI is bundled into LXD on build according to the [snapcraft.yaml](https://github.com/canonical/lxd/blob/main/snap/snapcraft.yaml) file in the LXD repository. The snapcraft file differes per release branch, so for 5.21 it would point to a tag from the stable-5.21 branch of the UI.
 
+LXD UI has corresponding branches for older tracks and LTS versions according to the table below:
 
 | snap track | LXD core latest version | UI latest Version | LXD Branch | UI Branch |
 |------------|-------------------------|-------------------|------------|-----------|
